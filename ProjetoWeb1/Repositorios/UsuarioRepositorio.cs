@@ -1,12 +1,13 @@
 ﻿using MySql.Data.MySqlClient;
 using Org.BouncyCastle.Pqc.Crypto.Saber;
+using ProjetoWeb1.Interfaces;
 using ProjetoWeb1.Models;
 using System.Diagnostics;
 
 namespace ProjetoWeb1.Repositorios
 {
     //Classe que implementa a interface IUSuarioRepositorio(contrato de metodos)
-    public class UsuarioRepositorio(IConfiguration config)
+    public class UsuarioRepositorio(IConfiguration config) : IUsuarioRepositorio // herança 
     {
         //variavel privada e somente leitura para armazenar a string de conexão
         private readonly string _connectionString = config.GetConnectionString("Conexao");
